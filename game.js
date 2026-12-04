@@ -208,6 +208,7 @@ const ctx=$('scene').getContext('2d');function draw(){const c=ctx,t=performance.
 rankAura(c,px,ground,t,w);
 const playerDrawn=spriteDraw(c,k,px,ground,t,swingPhase);
 if(!playerDrawn){
+  const mage=appearanceFor(k)==='마법사';
   const ranged=k>=6&&k<=11, guard=k===13;
   const palette=mage?['#47335e','#9277bc','#cbb7e8']:ranged?['#354b40','#66846c','#a9bd8c']:guard?['#38475e','#829bb6','#d8c79a']:['#39465a','#8298aa','#c6d0d5'];
   const bob=Math.sin(t*5)*1.5, pose=handPose(k,hit), hx=pose.rx, hy=pose.ry;
